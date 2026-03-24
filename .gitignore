@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Archives
+*.zip
+
+# Duplicate/old project directories
+solder-reliability-simulator-final-working/
+solder-simulator-complete-updated/
+solder-simulator-fresh-complete/
+solder-simulator-fresh-working-clean/
+solder-simulator-stage3-complete/
+
+# Build artifacts
+*.DDF
+*.sed

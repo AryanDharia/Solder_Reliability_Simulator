@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solder Joint Reliability Simulator</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">localhost web app</p>
+          <h1>Solder Joint Reliability Simulator</h1>
+          <p class="hero-copy">
+            Browser-based dashboard scaffold for alloy comparison, creep
+            simulation, thermal cycling, and report generation.
+          </p>
+        </div>
+        <div class="hero-card">
+          <p class="stat-label">Runtime</p>
+          <p class="stat-value">FastAPI + HTML/CSS/JS</p>
+          <p class="stat-note">Runs locally on your machine at `localhost`.</p>
+        </div>
+      </header>
+
+      <nav class="section-nav">
+        <a href="#simulator">Simulator</a>
+        <a href="#results">Results</a>
+        <a href="#graphs">Graphs</a>
+      </nav>
+
+      <main>
+        <section id="simulator" class="panel simulator-layout">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">interactive controls</p>
+              <h2>Adjust solder factors live</h2>
+            </div>
+          </div>
+          <article class="card preset-card">
+            <h3>Quick alloy presets</h3>
+            <div id="preset-buttons" class="preset-buttons"></div>
+          </article>
+          <div class="simulator-grid">
+            <article class="card controls-card">
+              <h3>Composition sliders</h3>
+              <div id="composition-controls" class="control-list"></div>
+            </article>
+            <article class="card controls-card">
+              <h3>Process sliders</h3>
+              <div id="process-controls" class="control-list"></div>
+              <button id="reset-button" class="ghost-button full-width" type="button">
+                Reset to sample setup
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <section id="results" class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">live output</p>
+              <h2>Tables and key values</h2>
+            </div>
+          </div>
+          <div id="status" class="status">Calculating live response...</div>
+          <div class="metric-strip">
+            <article class="hero-card compact">
+              <p class="stat-label">Creep strain rate</p>
+              <p id="creep-rate-value" class="stat-value">-</p>
+              <p class="stat-note">Nanostrain per second</p>
+            </article>
+            <article class="hero-card compact">
+              <p class="stat-label">Young's modulus</p>
+              <p id="modulus-value" class="stat-value">-</p>
+              <p class="stat-note">Effective stiffness</p>
+            </article>
+            <article class="hero-card compact">
+              <p class="stat-label">Thermal stress</p>
+              <p id="thermal-stress-value" class="stat-value">-</p>
+              <p class="stat-note">Temperature mismatch loading</p>
+            </article>
+            <article class="hero-card compact">
+              <p class="stat-label">Reliability score</p>
+              <p id="reliability-value" class="stat-value">-</p>
+              <p class="stat-note">Scaled 0 to 100</p>
+            </article>
+          </div>
+          <div class="results-grid">
+            <article class="card">
+              <h3>Composition table</h3>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Element</th>
+                    <th>Percent</th>
+                  </tr>
+                </thead>
+                <tbody id="composition-table"></tbody>
+              </table>
+            </article>
+            <article class="card">
+              <h3>Derived property table</h3>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody id="property-table"></tbody>
+              </table>
+            </article>
+          </div>
+        </section>
+
+        <section id="graphs" class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">live graphs</p>
+              <h2>Impact visualization</h2>
+            </div>
+          </div>
+          <div class="graph-grid">
+            <article class="card">
+              <h3>Composition mix</h3>
+              <svg id="composition-chart" class="chart" viewBox="0 0 520 260"></svg>
+            </article>
+            <article class="card">
+              <h3>Creep response vs temperature</h3>
+              <svg id="temperature-chart" class="chart" viewBox="0 0 520 260"></svg>
+              <p class="subtle-note">Shows strain-rate trend across the full thermal range.</p>
+            </article>
+            <article class="card">
+              <h3>Thermal stress vs temperature</h3>
+              <svg id="thermal-stress-chart" class="chart" viewBox="0 0 520 260"></svg>
+            </article>
+            <article class="card">
+              <h3>Live infographics</h3>
+              <div class="infographic-stack">
+                <div class="info-block">
+                  <div class="info-head">
+                    <span>Reliability health</span>
+                    <strong id="info-reliability-label">-</strong>
+                  </div>
+                  <div class="info-bar">
+                    <div id="info-reliability-fill" class="info-fill"></div>
+                  </div>
+                </div>
+                <div class="info-block">
+                  <div class="info-head">
+                    <span>Thermal loading</span>
+                    <strong id="info-thermal-label">-</strong>
+                  </div>
+                  <div class="info-bar">
+                    <div id="info-thermal-fill" class="info-fill secondary"></div>
+                  </div>
+                </div>
+                <div class="info-grid">
+                  <div class="info-tile">
+                    <p class="eyebrow">melting point</p>
+                    <strong id="info-melting-value">-</strong>
+                  </div>
+                  <div class="info-tile">
+                    <p class="eyebrow">density</p>
+                    <strong id="info-density-value">-</strong>
+                  </div>
+                  <div class="info-tile">
+                    <p class="eyebrow">ductility</p>
+                    <strong id="info-ductility-value">-</strong>
+                  </div>
+                  <div class="info-tile">
+                    <p class="eyebrow">mismatch index</p>
+                    <strong id="info-mismatch-value">-</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
