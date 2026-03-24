@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import Plot from "react-plotly.js";
 import { buildPlotConfig, buildPlotLayout } from "../utils/plotTheme";
 
-const API_URL = "http://127.0.0.1:8000/api/creep/simulate";
+const API_URL = "/api/creep/simulate";
 const ALLOYS = ["SAC305", "SAC387", "SAC396", "SAC405", "Sn63Pb37"];
 const COMPOSITION_KEYS = ["sn", "ag", "cu", "pb", "bi", "in"];
 const PRESETS = {

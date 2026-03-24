@@ -5,7 +5,7 @@ import PropertiesPage from "./pages/PropertiesPage";
 import CreepPage from "./pages/CreepPage";
 import ThermalPage from "./pages/ThermalPage";
 
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "";
 const THEME_STORAGE_KEY = "solder-sim-theme";
 
 export default function App() {
